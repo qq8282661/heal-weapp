@@ -1,6 +1,6 @@
 import { createApp } from "vue";
 
-import "./app.scss";
+import "./app.css";
 import { createPinia } from "pinia";
 
 const App = createApp({
