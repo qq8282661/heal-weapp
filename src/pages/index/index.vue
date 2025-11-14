@@ -1,5 +1,5 @@
 <template>
-  <view class="index bg-blue-500 text-white p-4">
+  <view class="">
     <nut-button type="primary" @click="onClick">按钮{{ counter.count }}</nut-button>
     <nut-toast v-model:visible="show" msg="你成功了" />
   </view>

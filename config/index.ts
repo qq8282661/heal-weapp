@@ -4,7 +4,7 @@ import devConfig from './dev'
 import prodConfig from './prod'
 import NutUIResolver from '@nutui/auto-import-resolver'
 import Components from 'unplugin-vue-components/webpack'
-const { UnifiedWebpackPluginV5 } = require('weapp-tailwindcss/webpack')
+
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
@@ -41,7 +41,7 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
       }
     },
     cache: {
-      enable: false // Webpack 持久化缓存配置，建议开启。默认配置请参考：https://docs.taro.zone/docs/config-detail#cache
+      enable: true // Webpack 持久化缓存配置，建议开启。默认配置请参考：https://docs.taro.zone/docs/config-detail#cache
     },
     mini: {
       postcss: {
@@ -64,21 +64,6 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
             resolvers: [NutUIResolver({ taro: true })]
           })
         )
-        chain.merge({
-          plugin: {
-            install: {
-              plugin: UnifiedWebpackPluginV5,
-              args: [
-                {
-                  appType: 'taro',
-                  // 下面个配置，会开启 rem -> rpx 的转化
-                  rem2rpx: true,
-                  injectAdditionalCssVarScope: true // 配置此字段为 true 即可
-                }
-              ]
-            }
-          }
-        })
       }
     },
     h5: {
@@ -113,21 +98,6 @@ export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
             resolvers: [NutUIResolver({ taro: true })]
           })
         )
-        chain.merge({
-          plugin: {
-            install: {
-              plugin: UnifiedWebpackPluginV5,
-              args: [
-                {
-                  appType: 'taro',
-                  // H5 环境不需要 rem -> rpx 转换
-                  rem2rpx: false,
-                  injectAdditionalCssVarScope: true
-                }
-              ]
-            }
-          }
-        })
       }
     },
     rn: {

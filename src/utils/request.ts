@@ -18,9 +18,6 @@ const interceptor = function (chain) {
     })
     .then(res => {
       console.log('接口----->' + url, '数据-------->', data, '小程序响应数据------->', res.data)
-      if (url.endsWith('call')) {
-        return res.data
-      }
       if (res.statusCode === 401) {
         Taro.clearStorageSync()
         setTimeout(() => {
