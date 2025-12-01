@@ -1,12 +1,15 @@
-import { defineStore } from "pinia";
+import { defineStore } from 'pinia'
 
-export const useCounterStore = defineStore("counter", {
+export const useCounterStore = defineStore('counter', {
   state: () => {
-    return { count: 0 };
+    return { count: 0, selected: 1 }
   },
   actions: {
     increment() {
-      this.count++;
+      this.count++
     },
-  },
-});
+    setSelected(index) {
+      this.selected = index
+    }
+  }
+})

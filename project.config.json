@@ -1,8 +1,8 @@
 {
   "miniprogramRoot": "./dist",
-  "projectname": "myApp",
+  "projectname": "health",
   "description": "",
-  "appid": "touristappid",
+  "appid": "wxcc7f0e7b99a4b759",
   "setting": {
     "urlCheck": true,
     "es6": false,

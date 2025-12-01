@@ -5,11 +5,10 @@ import prodConfig from './prod'
 import NutUIResolver from '@nutui/auto-import-resolver'
 import Components from 'unplugin-vue-components/webpack'
 
-
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig<'webpack5'>(async (merge, { command, mode }) => {
   const baseConfig: UserConfigExport<'webpack5'> = {
-    projectName: 'myApp',
+    projectName: 'health',
     date: '2025-11-12',
     designWidth(input: any) {
       // 配置 NutUI 375 尺寸

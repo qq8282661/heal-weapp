@@ -8,6 +8,9 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     NutButton: typeof import('@nutui/nutui-taro')['Button']
+    NutCell: typeof import('@nutui/nutui-taro')['Cell']
+    NutSwitch: typeof import('@nutui/nutui-taro')['Switch']
     NutToast: typeof import('@nutui/nutui-taro')['Toast']
+    QrCode: typeof import('./src/components/QrCode.vue')['default']
   }
 }
